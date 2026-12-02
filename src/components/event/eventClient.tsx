@@ -27,7 +27,8 @@ export default function EventComponent({ events }: { events?: Event[] }) {
 
     const currentUserId = session?.user?.id ? Number(session.user.id) : undefined;
     const handleJoin = async (eventId: number) => {
-        const res = await fetch(`/api/events/${eventId}/join`, { method: 'POST' });
+        const res = await fetch(`/api/events/${eventId}/join`, 
+            { method: 'POST' });
         if (!res.ok) {
             const data = await res.json();
             alert(data.error || 'Failed to join event');
@@ -37,7 +38,8 @@ export default function EventComponent({ events }: { events?: Event[] }) {
     };
 
     const handleLeave = async (eventId: number) => {
-        const res = await fetch(`/api/events/${eventId}/leave`, { method: 'DELETE' });
+        const res = await fetch(`/api/events/${eventId}/leave`, 
+            { method: 'DELETE' });
         if (!res.ok) {
             const data = await res.json();
             alert(data.error || 'Failed to leave event');
@@ -109,7 +111,6 @@ export default function EventComponent({ events }: { events?: Event[] }) {
                                         })}
                                     </tbody>
                                 </Table>
-
                         }
 					</div>
 				)}
@@ -124,8 +125,7 @@ function nothing() {
             <Row className="d-flex justify-content-center align-items-center" style={{ minHeight: '100vh' }}>
                 <Col xs={4} className="text-center">
                     <h2>No events scheduled.</h2>
-                    <p className='fs-6'>Returning to Home</p>
-                    <meta httpEquiv="refresh" content="10;url=/"/>
+                    <p className="lead">Please check back later.</p>
                 </Col>
             </Row>
         </Container>

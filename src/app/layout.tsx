@@ -18,8 +18,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: 'UH GameLink',
-    template: '%s | UH GameLink',
+    default: 'GAMEnCONNECT',
+    template: '%s | GAMEnCONNECT',
   },
   description: 'Find and connect with players at UH',
 };

@@ -44,13 +44,13 @@ const Home = () => {
         <h1>
           Welcome to
           <br />
-          UH GameLink
+          GAMEnCONNECT
         </h1>
 
         <div className="shortline pb-4">____________________________</div>
 
         <p>
-          UH GameLink is a web application designed to help University of Hawai&apos;i students
+          A continuatin of UH GameLink, GAMEnCONNECT is a web application designed to help University of Hawai&apos;i students
           connect with other students through video games. Many students play games casually or
           competitively, but it can be difficult to find other UH students with similar interests,
           schedules, or favorite games. This project aims to make it easier for students to meet new
@@ -71,6 +71,7 @@ const Home = () => {
                   width={180}
                   height={240}
                   className="game-image"
+                  loading="eager"
                 />
               </div>
             ))}

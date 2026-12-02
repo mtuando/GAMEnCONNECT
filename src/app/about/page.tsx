@@ -23,28 +23,29 @@ const AboutPage = async () => {
         <h1>
           About
           <br />
-          UH GameLink
+          GAMEnCONNECT
         </h1>
 
         <div className="shortline pb-4">____________________________</div>
 
-        <p>
-          UH GameLink was created by a group of University of Hawai‘i students who share a passion
-          for gaming and community building. We noticed that while many students play games,
-          there wasn’t an easy way to connect with others on campus who share the same interests.
+        <p className="mb-2 p-5 text-align-center">
+          <small>
+          To Ella, John, Mason, and Peyton, thank you for the countless hours of hard work, dedication, and collaboration that you put into this project. 
+          Your commitment to excellence and your passion for creating a platform that connects students through gaming is truly inspiring. 
+          It has been an honor to work alongside such talented individuals, and I am grateful for the opportunity to learn from each of you. 
+          Your contributions have made this project a success, and I am proud to have been a part of this journey with you.
+          </small>
         </p>
 
-        <br />
-
         <p>
-          Our goal is to provide a platform where students can discover new games, find teammates,
+          Continuing where UH GameLink left off, GAMEnCONNECT aims to provide a platform where students can discover new games, find teammates,
           and build friendships through gaming. Whether you enjoy competitive shooters, casual
-          sandbox games, or anything in between, UH GameLink helps bring players together.
+          sandbox games, or anything in between, GAMEnCONNECT helps bring players of all sorts together.
         </p>
 
         <br />
 
-        <h3 className="text-center mb-4">Meet the Team</h3>
+        <h3 className="text-center mb-4">Meet the Team behind UH GameLink</h3>
 
         <Row className="text-center justify-content-center">
           <Col xs={6} md={2} className="mb-4">

@@ -110,7 +110,7 @@ const NavBar: React.FC = () => {
           className="d-flex align-items-center gap-2 custom-brand"
         >
           <GiGamepad size={32} className="... custom-brand"/>
-          <span><strong>UH GameLink</strong></span>
+          <span><strong>GAMEnCONNECT</strong></span>
         </Navbar.Brand>
 
         <Navbar.Toggle
@@ -145,7 +145,7 @@ const NavBar: React.FC = () => {
                 </Nav.Link>
 
                 <Nav.Link as={Link} href="/about" className={getNavLinkClass('/about')}>
-                  About Us
+                  About
                 </Nav.Link>
 
                 {session && (
@@ -153,8 +153,6 @@ const NavBar: React.FC = () => {
                     <Nav.Link as={Link} href="/report" className={getNavLinkClass('/report')}>
                       Report Player
                     </Nav.Link>
-
-                    
                   </>
                 )}
               </>
@@ -202,10 +200,11 @@ const NavBar: React.FC = () => {
                           width: 49,
                           height: 49,
                           backgroundColor: '#101c37',
+                          border: '2px solid rgba(127, 153, 255, 0.85)',
+                          boxShadow: '0 0 8px rgba(127, 153, 255, 0.45)',
                         }}
                       />
                     )}
-
                     <span>{isAdmin ? 'Admin' : currentUser}</span>
                   </span>
                 }
