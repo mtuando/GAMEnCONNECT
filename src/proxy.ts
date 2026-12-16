@@ -1,1 +1,12 @@
-export { auth as proxy } from "@/lib/auth"
+import { auth } from "@/lib/auth";
+import type { NextRequest } from "next/server";
+
+export async function proxy(request: NextRequest) {
+  return (auth as any)(request);
+}
+
+export const config = {
+  matcher: [
+    "/((?!api/auth|_next/static|_next/image|favicon.ico).*)",
+  ],
+};

@@ -1,26 +1,36 @@
 'use client';
 
+import { useState } from 'react';
 import { signIn } from 'next-auth/react';
-import { Button, Card, Col, Container, Form, Row } from 'react-bootstrap';
+import { useRouter } from 'next/navigation';
+import { Alert, Button, Card, Col, Container, Form, Row } from 'react-bootstrap';
 
 /** The sign in page. */
 const SignIn = () => {
+  const router = useRouter();
+  const [error, setError] = useState<string | null>(null);
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setError(null);
 
-    const target = e.currentTarget as typeof e.currentTarget & {
-      email: { value: string };
-      password: { value: string };
-    };
+    const formData = new FormData(e.currentTarget);
+    const email = String(formData.get('email') || '').trim();
+    const password = String(formData.get('password') || '');
 
-    const email = target.email.value;
-    const password = target.password.value;
-
-    await signIn('credentials', {
-      callbackUrl: '/profile',
+    const result = await signIn('credentials', {
+      redirect: false,
       email,
       password,
     });
+
+    if (result?.error) {
+      setError('Invalid email or password.');
+      return;
+    }
+
+    router.push('/profile');
+    router.refresh();
   };
 
   return (
@@ -31,15 +41,16 @@ const SignIn = () => {
             <h1 className="text-center mt-5 mb-2">Sign In</h1>
             <Card className="custom-card-body">
               <Card.Body>
-                <Form method="post" onSubmit={handleSubmit}>
+                {error && <Alert variant="danger">{error}</Alert>}
+                <Form onSubmit={handleSubmit}>
                   <Form.Group controlId="formBasicEmail">
                     <Form.Label>Email</Form.Label>
-                    <input name="email" type="text" className="form-control" />
+                    <input name="email" type="email" required className="form-control" />
                   </Form.Group>
 
                   <Form.Group>
                     <Form.Label className="pt-2">Password</Form.Label>
-                    <input name="password" type="password" className="form-control" />
+                    <input name="password" type="password" required className="form-control" />
                   </Form.Group>
                   <Button type="submit" className="mt-3">
                     Sign in
@@ -49,7 +60,7 @@ const SignIn = () => {
 
               <Card.Footer>
                 Don&apos;t have an account?
-                <a href="/auth/signup">Sign up</a>
+                <a href="/auth/signup"> Sign up</a>
               </Card.Footer>
             </Card>
           </Col>

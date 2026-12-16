@@ -229,8 +229,20 @@ button:hover,
 }
 
 .custom-reg-btn,
+.custom-reg-btn:link,
+.custom-reg-btn:visited,
+.custom-reg-btn:hover,
+.custom-reg-btn:active,
 .custom-tag-btn,
-.custom-home-btn {
+.custom-tag-btn:link,
+.custom-tag-btn:visited,
+.custom-tag-btn:hover,
+.custom-tag-btn:active,
+.custom-home-btn,
+.custom-home-btn:link,
+.custom-home-btn:visited,
+.custom-home-btn:hover,
+.custom-home-btn:active {
   background-color: var(--color-primary) !important;
   border: none !important;
   color: #06110a !important;
@@ -241,7 +253,9 @@ button:hover,
 .custom-tag-btn:hover,
 .custom-home-btn:hover {
   background-color: rgba(34, 197, 94, 0.85) !important;
+  color: #f6fbf8 !important;
 }
+
 
 .custom-reset-btn {
   background-color: transparent !important;
