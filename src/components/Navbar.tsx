@@ -124,7 +124,7 @@ const NavBar: React.FC = () => {
                 title={
                   <span className="d-inline-flex align-items-center gap-2">
                     {profileImage ? (
-                      <Image
+                      <img
                         src={profileImage}
                         alt={isAdmin ? 'Admin avatar' : 'Profile picture'}
                         width={49}

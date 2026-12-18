@@ -9,6 +9,12 @@ const nextConfig: NextConfig = {
         pathname: '/**',
       },
     ],
+    localPatterns: [
+      {
+        pathname: '/**',
+        search: '',
+      },
+    ],
   },
   webpack: (config, { isServer }) => {
     if (!isServer) {

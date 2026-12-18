@@ -33,8 +33,8 @@ export async function GET(request: NextRequest) {
   const lightness = 60 + (hash % 8);
 
   const palette = {
-    border: '#101c37',
-    bg: '#101c37',
+    border: '#0a1016',
+    bg: '#0a1016',
     fg: `hsl(${hue}, ${saturation}%, ${lightness}%)`,
   };
 
