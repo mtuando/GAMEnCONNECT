@@ -319,6 +319,7 @@ const defaultProfiles: Record<
 const getUniqueAccounts = () => {
   const accountsByEmail = new Map<string, SeedAccount>();
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const configAccounts = (((rawConfig as any).default?.defaultAccounts ??
     rawConfig.defaultAccounts ??
     []) as SeedAccount[]);
