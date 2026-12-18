@@ -1,17 +1,8 @@
-import NextAuth, { type DefaultSession } from 'next-auth';
+import NextAuth from 'next-auth';
 import Credentials from 'next-auth/providers/credentials';
 import { prisma } from './prisma';
 import bcrypt from 'bcrypt';
 import { authConfig } from './auth.config';
-
-declare module 'next-auth' {
-  interface Session {
-    user: {
-      id: string;
-      role?: string;
-    } & DefaultSession['user'];
-  }
-}
 
 export const { auth, signIn, signOut, handlers } = NextAuth({
   ...authConfig,

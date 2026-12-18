@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { usePathname } from 'next/navigation';
 import { Container, Nav, Navbar, NavDropdown } from 'react-bootstrap';
@@ -14,67 +13,19 @@ import {
 } from 'react-bootstrap-icons';
 import { GiGamepad } from 'react-icons/gi';
 
-type ProfileData = {
-  email: string;
-  profile: {
-    username: string | null;
-    profilePicture: string | null;
-  } | null;
-};
-
 const NavBar: React.FC = () => {
   const { data: session, status } = useSession();
   const pathName = usePathname();
 
-  const [profileData, setProfileData] = useState<ProfileData | null>(null);
-  const [isLoadingProfile, setIsLoadingProfile] = useState(false);
-
   const isAdmin = session?.user?.role === 'ADMIN';
-
-  useEffect(() => {
-    if (status !== 'authenticated' || isAdmin) {
-      return;
-    }
-
-    let ignore = false;
-
-    const fetchProfile = async () => {
-      setIsLoadingProfile(true);
-
-      try {
-        const res = await fetch('/api/profile/me');
-        if (!res.ok) return;
-
-        const data: ProfileData = await res.json();
-
-        if (!ignore) setProfileData(data);
-      } catch (err) {
-        console.error(err);
-      } finally {
-        if (!ignore) setIsLoadingProfile(false);
-      }
-    };
-
-    fetchProfile();
-
-    return () => {
-      ignore = true;
-    };
-  }, [status, isAdmin]);
 
   if (status === 'loading') return null;
 
-  const currentUser =
-    profileData?.profile?.username ||
-    session?.user?.email ||
-    'User';
+  const currentUser = (session?.user as any)?.username || session?.user?.email || 'User';
 
-  const avatarSeed =
-    session?.user?.email ||
-    profileData?.profile?.username ||
-    'guest';
+  const avatarSeed = session?.user?.email || (session?.user as any)?.username || 'guest';
 
-  const rawProfilePicture = profileData?.profile?.profilePicture;
+  const rawProfilePicture = (session?.user as any)?.profilePicture;
 
   const hasUploadedProfilePicture =
     rawProfilePicture &&
@@ -89,14 +40,7 @@ const NavBar: React.FC = () => {
   const generatedAvatar =
     `/api/avatar?seed=${encodeURIComponent(avatarSeed)}&style=pixel-v3`;
 
-  const isCheckingProfile =
-    status === 'authenticated' && isLoadingProfile && !isAdmin;
-
-  const profileImage = isCheckingProfile
-    ? ''
-    : hasUploadedProfilePicture
-      ? rawProfilePicture
-      : generatedAvatar;
+  const profileImage = hasUploadedProfilePicture ? rawProfilePicture : generatedAvatar;
 
   const getNavLinkClass = (href: string) =>
     pathName === href ? 'custom-nav-link active-nav-link' : 'custom-nav-link';
@@ -185,13 +129,12 @@ const NavBar: React.FC = () => {
                         alt={isAdmin ? 'Admin avatar' : 'Profile picture'}
                         width={49}
                         height={49}
-                        className="rounded-circle navbar-profile-img profile-avatar" 
+                        className="rounded-circle navbar-profile-img profile-avatar"
                         style={{
                           objectFit: 'cover',
                           border: '2px solid rgba(127, 153, 255, 0.85)',
                           boxShadow: '0 0 8px rgba(127, 153, 255, 0.45)',
                         }}
-                        unoptimized
                       />
                     ) : (
                       <div

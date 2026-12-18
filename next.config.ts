@@ -6,10 +6,9 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: '**.public.blob.vercel-storage.com',  // Will change to Cloudflare soon.
-        pathname: '/**', 
+        pathname: '/**',
       },
     ],
-    unoptimized: true,
   },
   webpack: (config, { isServer }) => {
     if (!isServer) {
