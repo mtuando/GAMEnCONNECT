@@ -39,7 +39,7 @@ export default function ReviewForm() {
         return;
       }
 
-      window.location.href = '/reviews';
+      redirect('/reviews'); // Redirect to the reviews page after successful submission
     } catch (error) {
       console.error(error);
       alert('Something went wrong.');
