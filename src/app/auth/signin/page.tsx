@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import { signIn } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
@@ -59,8 +60,8 @@ const SignIn = () => {
               </Card.Body>
 
               <Card.Footer>
-                Don&apos;t have an account?
-                <a href="/auth/signup"> Sign up</a>
+                Don&apos;t have an account? 
+                <Link href="/auth/signup">Sign up</Link>
               </Card.Footer>
             </Card>
           </Col>

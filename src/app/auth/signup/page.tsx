@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { signIn } from 'next-auth/react'; // v5 compatible
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -97,8 +98,8 @@ const SignUp = () => {
                 </Form>
               </Card.Body>
               <Card.Footer>
-                Already have an account?  
-                <a href="/auth/signin">Sign in</a>
+                Already have an account?
+                <Link href="/auth/signin">Sign in</Link>
               </Card.Footer>
             </Card>
           </Col>
