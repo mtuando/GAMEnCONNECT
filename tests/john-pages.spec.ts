@@ -2,25 +2,26 @@ import { test, expect } from './auth-utils';
 
 test.slow();
 
-test('john can access the main UH GameLink pages', async ({ getUserPage }) => {
+test('john can access the main GAMEnCONNECT pages', async ({ getUserPage }) => {
   const johnPage = await getUserPage('john@foo.com', 'changeme');
 
   await johnPage.goto('/');
 
   await expect(
-    johnPage.getByRole('link', { name: /UH GameLink/i }),
+    johnPage.getByRole('link', { name: /GAMEnCONNECT/i }),
   ).toBeVisible({ timeout: 10000 });
 
-  await expect(johnPage.getByRole('link', { name: 'Game Library' })).toBeVisible();
-  await expect(johnPage.getByRole('link', { name: 'Community' })).toBeVisible();
-  await expect(johnPage.getByRole('link', { name: 'About Us' })).toBeVisible();
-  await expect(johnPage.getByRole('link', { name: 'Find Players' })).toBeVisible();
-  await expect(johnPage.getByRole('link', { name: 'Reviews' })).toBeVisible();
-  await expect(johnPage.getByRole('link', { name: 'Profile' })).toBeVisible();
+  await expect(johnPage.locator('#main-navbar-nav').getByRole('link', { name: 'Game Library' })).toBeVisible();                                                                                                               
+  await expect(johnPage.locator('#main-navbar-nav').getByRole('link', { name: 'Community' })).toBeVisible();                                                                                                                  
+  await expect(johnPage.locator('#main-navbar-nav').getByRole('link', { name: 'About' })).toBeVisible();                                                                                                                      
+  await expect(johnPage.locator('#main-navbar-nav').getByRole('link', { name: 'Find Players' })).toBeVisible();                                                                                                               
+  await expect(johnPage.locator('#main-navbar-nav').getByRole('link', { name: 'Reviews' })).toBeVisible();                                                                                                                    
+  await expect(johnPage.locator('#main-navbar-nav').getByRole('link', { name: 'Events' })).toBeVisible();                                                                                                                     
+  await expect(johnPage.locator('#main-navbar-nav').getByRole('link', { name: 'Report Player' })).toBeVisible();    
 
-  await expect(johnPage.locator('.dropdown-toggle').last()).toBeVisible();
+  await expect(johnPage.locator('#login-dropdown')).toBeVisible();
 
-  await expect(johnPage.locator('h1').filter({ hasText: 'UH GameLink' })).toBeVisible();
+  await expect(johnPage.locator('h1').filter({ hasText: /Welcome to/ })).toBeVisible();
   await expect(johnPage.locator('.game-image').first()).toBeVisible();
 
   await johnPage.goto('/gamelibrary');
@@ -34,9 +35,15 @@ test('john can access the main UH GameLink pages', async ({ getUserPage }) => {
 
   await johnPage.goto('/findplayers');
   await expect(johnPage.getByRole('heading', { name: 'Find Players' })).toBeVisible();
+
+  await johnPage.goto('/events');
+  await expect(johnPage.locator('h1, h2').first()).toBeVisible({ timeout: 10000 });
+
+  await johnPage.goto('/reviews');
+  await expect(johnPage.getByRole('heading', { name: 'Reviews' })).toBeVisible();
 });
 
-test('library pg', async ({ getUserPage }) => {
+test('library page - add and remove favorites', async ({ getUserPage }) => {
   const johnPage = await getUserPage('john@foo.com', 'changeme');
 
   await johnPage.goto('/gamelibrary');
@@ -61,11 +68,11 @@ test('library pg', async ({ getUserPage }) => {
 
   await favoriteCard
     .getByRole('button', { name: 'Remove from Favorites' })
-    .first() // ✅ FIX
+    .first()
     .click();
 });
 
-test('find player pg', async ({ getUserPage }) => {
+test('find players page', async ({ getUserPage }) => {
   const johnPage = await getUserPage('john@foo.com', 'changeme');
 
   await johnPage.goto('/findplayers');
@@ -85,7 +92,7 @@ test('find player pg', async ({ getUserPage }) => {
 
     const requestBtn = johnPage
       .getByRole('button', { name: 'Request', exact: true })
-      .first(); // ✅ FIX
+      .first();
 
     await expect(requestBtn).toBeVisible();
 
@@ -93,7 +100,7 @@ test('find player pg', async ({ getUserPage }) => {
   }
 });
 
-test('community pg', async ({ getUserPage }) => {
+test('community page', async ({ getUserPage }) => {
   const johnPage = await getUserPage('john@foo.com', 'changeme');
 
   await johnPage.goto('/community');
@@ -103,7 +110,7 @@ test('community pg', async ({ getUserPage }) => {
   ).toBeVisible();
 });
 
-test('review pg', async ({ getUserPage }) => {
+test('reviews page', async ({ getUserPage }) => {
   const johnPage = await getUserPage('john@foo.com', 'changeme');
 
   await johnPage.goto('/reviews');
@@ -111,9 +118,11 @@ test('review pg', async ({ getUserPage }) => {
   await expect(
     johnPage.getByRole('heading', { name: 'Reviews' }),
   ).toBeVisible();
+
+  await expect(johnPage.getByRole('button', { name: 'Leave a Review' })).toBeVisible();
 });
 
-test('report pg', async ({ getUserPage }) => {
+test('report player page', async ({ getUserPage }) => {
   const johnPage = await getUserPage('john@foo.com', 'changeme');
 
   await johnPage.goto('/report');
@@ -123,7 +132,7 @@ test('report pg', async ({ getUserPage }) => {
   ).toBeVisible();
 });
 
-test('profile pg', async ({ getUserPage }) => {
+test('profile page', async ({ getUserPage }) => {
   const johnPage = await getUserPage('john@foo.com', 'changeme');
 
   await johnPage.goto('/profile');
@@ -131,4 +140,35 @@ test('profile pg', async ({ getUserPage }) => {
   await expect(
     johnPage.getByRole('heading', { name: 'Your Profile' }),
   ).toBeVisible();
+});
+
+test('events page', async ({ getUserPage }) => {
+  const johnPage = await getUserPage('john@foo.com', 'changeme');
+
+  await johnPage.goto('/events');
+
+  const heading = johnPage.locator('h1, h2').first();
+  await expect(heading).toBeVisible({ timeout: 10000 });
+});
+
+test('change password', async ({ getUserPage }) => {
+  const johnPage = await getUserPage('john@foo.com', 'changeme');
+
+  await johnPage.goto('/auth/change-password');
+
+  await expect(
+    johnPage.getByRole('heading', { name: 'Change Password' }),
+  ).toBeVisible();
+
+  const newPasswordInput = johnPage.locator('input[name="password"]');
+  const confirmPasswordInput = johnPage.locator('input[name="confirmPassword"]');
+
+  await newPasswordInput.fill('newpassword123');
+  await confirmPasswordInput.fill('newpassword123');
+
+  const changeButton = johnPage.getByRole('button', { name: 'Change' });
+  await changeButton.click();
+
+  await expect(johnPage.locator('.swal-modal')).toBeVisible({ timeout: 5000 });
+  await expect(johnPage.locator('.swal-modal .swal-text')).toHaveText('Password changed successfully', { timeout: 5000 });
 });

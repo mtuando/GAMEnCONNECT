@@ -22,6 +22,10 @@ test('admin can access the admin manage page', async ({ getUserPage }) => {
   ).toBeVisible();
 
   await expect(
+    adminPage.getByRole('button', { name: 'Manage Events' }),
+  ).toBeVisible();
+
+  await expect(
     adminPage.getByRole('button', { name: '+ Add Game' }),
   ).toBeVisible();
 
@@ -38,6 +42,17 @@ test('admin can access the admin manage page', async ({ getUserPage }) => {
 
   await expect(
     adminPage.locator('strong').filter({ hasText: /^Community Servers$/ }),
+  ).toBeVisible();
+
+  // ---------- EVENTS ----------
+  await adminPage.getByRole('button', { name: 'Manage Events' }).click();
+
+  await expect(
+    adminPage.getByRole('button', { name: '+ Add Event' }),
+  ).toBeVisible();
+
+  await expect(
+    adminPage.locator('strong').filter({ hasText: /^Events$/ }),
   ).toBeVisible();
 
   // ---------- PLAYERS ----------
@@ -71,7 +86,7 @@ test('admin can access the admin manage page', async ({ getUserPage }) => {
     adminPage.getByRole('columnheader', { name: 'Status' }),
   ).toBeVisible();
 
-  // ---------- ADD PLAYER MODAL (FIXED) ----------
+  // ---------- ADD PLAYER MODAL ----------
   await adminPage.getByRole('button', { name: '+ Add Player' }).click();
 
   await expect(
@@ -92,4 +107,26 @@ test('admin can access the admin manage page', async ({ getUserPage }) => {
   ).toBeVisible();
 
   await adminPage.getByRole('button', { name: 'Cancel' }).click();
+});
+
+test('admin navbar navigation', async ({ getUserPage }) => {
+  const adminPage = await getUserPage('admin@foo.com', 'changeme');
+
+  await adminPage.goto('/admin/manage');
+
+  await expect(
+    adminPage.getByRole('link', { name: /GAMEnCONNECT/i }),
+  ).toBeVisible();
+
+  await expect(
+    adminPage.getByRole('link', { name: 'Manage' }),
+  ).toBeVisible();
+
+  await expect(
+    adminPage.getByRole('link', { name: 'Reports Dashboard' }),
+  ).toBeVisible();
+
+  await adminPage.getByRole('link', { name: 'Reports Dashboard' }).click();
+
+  await expect(adminPage).toHaveURL(/\/admin\/reports$/);
 });

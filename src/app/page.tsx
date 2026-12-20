@@ -51,7 +51,7 @@ const Home = () => {
         <hr className="shortline mb-3 border-2" style={{ width: '120px' }} />
 
         <p>
-          A continuatin of UH GameLink, GAMEnCONNECT is a web application designed to help University of Hawai&apos;i students
+          A continuation of UH GameLink, GAMEnCONNECT is a web application designed to help University of Hawai&apos;i students
           connect with other students through video games. Many students play games casually or
           competitively, but it can be difficult to find other UH students with similar interests,
           schedules, or favorite games. This project aims to make it easier for students to meet new
@@ -91,7 +91,7 @@ const Home = () => {
             <Col xs={12} md={6} lg={4}>
               <Card className="h-100 shadow-sm custom-card-body px-3 py-5 text-center d-flex flex-column">
                 <p>
-                  See our game library to view available games and add favorites.
+                  See our game library to view what we play and add your favorites.
                 </p>
 
                 <Link
@@ -131,7 +131,8 @@ const Home = () => {
                   passHref
                   className="btn custom-home-btn border-0 w-50 mx-auto mt-auto"
                 >
-                  Visit
+                  {status === 'loading' ? 'Loading...' : 'About'}
+
                 </Link>
               </Card>
             </Col>
@@ -163,7 +164,7 @@ const Home = () => {
                   passHref
                   className="btn custom-home-btn border-0 w-50 mx-auto mt-auto"
                 >
-                  Review
+                  {status === 'loading' ? 'Loading...' : 'Reviews'}
                 </Link>
               </Card>
             </Col>
@@ -179,7 +180,7 @@ const Home = () => {
                   passHref
                   className="btn custom-home-btn border-0 w-50 mx-auto mt-auto"
                 >
-                  Events
+                  {status === 'loading' ? 'Loading...' : 'Events'}
                 </Link>
               </Card>
             </Col>
@@ -187,8 +188,8 @@ const Home = () => {
               
             <Col xs={12} md={6} lg={4}>
               <Card className="h-100 shadow-sm custom-card-body px-3 py-5 text-center d-flex flex-column">
-                <p>
-                  Help us foster a supportive gaming community on campus, reports of harrassment or misconduct.
+                <p className="w-85 text-center mx-auto">
+                  Help us foster a supportive gaming community on campus, and report any instances of harrassment or misconduct.
                 </p>
 
                 <Link
@@ -206,13 +207,26 @@ const Home = () => {
         <Row className="mt-5 mb-5">
           <Col className="text-center">
             <Card className="custom-card-body px-4 py-5 shadow-sm mx-auto" style={{ maxWidth: '40rem' }}>
-              <h4>Need Help?</h4>
+              <h3>Need Help?</h3>
               <p className="mt-0 transparent-line">_______</p>
-              <p className="mb-1">
-                For player-related issues, see our <Link href="/report" passHref className="text-decoration-underline">Report Player</Link> page.
+              <p className="mb-1 w-85 text-center mx-auto">
+                For player-related issues, please head over to the <Link href="/report" passHref className="text-decoration-underline">Report Player</Link> page.
               </p>
-              <p className="mb-1">
-                For any concerns or technical issues, please contact our administrator by email at: 📧 <strong>admin@uhgamelink.com</strong>
+              <p className="mb-2 text-center mx-auto">
+                For any concerns or technical issues, contact our administrator by email at: 📧 <strong>admin@uhgamelink.com</strong>
+              </p>
+            </Card>
+          </Col>
+        </Row>
+
+        <Row className="mt-5 mb-5">
+          <Col className="text-center">
+            <Card className="custom-card-body px-4 py-5 shadow-sm mx-auto" style={{ maxWidth: '40rem' }}>
+              <h3>Q&A</h3>
+              <p className="mt-0 transparent-line">_______</p>
+              <p className="mb-1 text-center mx-auto">
+                To be added in near future. Looking forward to hear from you! <br /> <br />
+                For now, please leave your comments in our <Link href="/reviews" passHref className="text-decoration-underline">Reviews</Link> page.
               </p>
             </Card>
           </Col>

@@ -181,8 +181,11 @@ h3 {
 .custom-navbar {
   background-color: #060b08;
   border-bottom: 2px solid var(--color-border);
-  padding-top: 0.75rem;
-  padding-bottom: 0.75rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
 }
 
 .custom-brand,
