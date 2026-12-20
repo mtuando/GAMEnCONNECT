@@ -119,7 +119,7 @@ const NavBar: React.FC = () => {
         />
 
         <Navbar.Collapse id="main-navbar-nav">
-          <Nav className="me-auto gap-3">
+          <Nav className="me-auto gap-2">
             {!isAdmin && (
               <>
                 <Nav.Link as={Link} href="/gamelibrary" className={getNavLinkClass('/gamelibrary')}>
@@ -137,7 +137,7 @@ const NavBar: React.FC = () => {
                 )}
 
                 <Nav.Link as={Link} href="/events" className={getNavLinkClass('/events')}>
-                  Latest Events
+                  Events
                 </Nav.Link>
 
                 <Nav.Link as={Link} href="/reviews" className={getNavLinkClass('/reviews')}>
@@ -171,7 +171,7 @@ const NavBar: React.FC = () => {
             )}
           </Nav>
 
-          <Nav>
+          <Nav className="ms-lg-auto">
             {session ? (
               <NavDropdown
                 id="login-dropdown"
@@ -185,7 +185,7 @@ const NavBar: React.FC = () => {
                         alt={isAdmin ? 'Admin avatar' : 'Profile picture'}
                         width={49}
                         height={49}
-                        className="rounded-circle navbar-profile-img profile-avatar" 
+                        className="rounded-circle navbar-profile-img profile-avatar"
                         style={{
                           objectFit: 'cover',
                           border: '2px solid rgba(127, 153, 255, 0.85)',
@@ -224,7 +224,7 @@ const NavBar: React.FC = () => {
                   <Lock className="me-2" />
                   Change Password
                 </NavDropdown.Item>
-                
+
               </NavDropdown>
             ) : (
               <NavDropdown title="Login">

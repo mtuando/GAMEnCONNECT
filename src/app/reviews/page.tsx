@@ -29,7 +29,7 @@ export default async function ReviewsPage() {
         <div>
           <h1 className="mb-0">Reviews</h1>
 
-          <p className="mt-2 mb-0" style={{ maxWidth: '600px' }}>
+          <p className="my-3" style={{ maxWidth: '40rem' }}>
             Share your thoughts about UH GameLink. Leave feedback on your
             experience using the platform, including features, usability, and
             overall satisfaction. Your input helps us improve the app for

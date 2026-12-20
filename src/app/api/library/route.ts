@@ -12,16 +12,8 @@ export async function GET() {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const user = await prisma.user.findUnique({
-      where: { email: session.user.email },
-    });
-
-    if (!user) {
-      return NextResponse.json({ error: 'User not found' }, { status: 404 });
-    }
-
     const library = await prisma.userGame.findMany({
-      where: { userId: user.id },
+      where: { user: { email: session.user.email } },
       include: { game: true },
       orderBy: { addedAt: 'desc' },
     });

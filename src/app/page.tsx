@@ -7,6 +7,7 @@ import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Card from 'react-bootstrap/Card';
 import { redirect } from 'next/navigation';
+import Link from 'next/link';
 
 const games = [
   '/games/apex-legends.jpg',
@@ -34,9 +35,9 @@ const Home = () => {
   const communityHref = session ? '/community' : '/auth/signin';
   const communityLabel = session ? 'Find' : 'Join';
   const libraryHref = session ? '/gamelibrary' : '/auth/signin';
-  const LibraryLabel = session ? 'View' : 'Sign up';
+  const LibraryLabel = 'View';
   const findPlayersHref = session ? '/findplayers' : '/auth/signin';
-  const findPlayersLabel = session ? 'Search' : 'Sign in';
+  const findPlayersLabel = 'Search';
 
   return (
     <main>
@@ -47,7 +48,7 @@ const Home = () => {
           GAMEnCONNECT
         </h1>
 
-        <div className="shortline pb-4">____________________________</div>
+        <hr className="shortline mb-3 border-2" style={{ width: '120px' }} />
 
         <p>
           A continuatin of UH GameLink, GAMEnCONNECT is a web application designed to help University of Hawai&apos;i students
@@ -82,7 +83,7 @@ const Home = () => {
           <Row className="mb-2 mt-4">
             <Col className="text-center">
               <h3>Directory</h3>
-              <div className="shortline pb-4">____________________________</div>
+              <hr className="shortline mx-auto" style={{ width: '120px' }} />
             </Col>
           </Row>
 
@@ -93,12 +94,13 @@ const Home = () => {
                   See our game library to view available games and add favorites.
                 </p>
 
-                <a
+                <Link
                   href={libraryHref}
+                  passHref
                   className="btn custom-home-btn border-0 w-50 mx-auto mt-auto"
                 >
                   {status === 'loading' ? 'Loading...' : LibraryLabel}
-                </a>
+                </Link>
               </Card>
             </Col>
 
@@ -108,12 +110,13 @@ const Home = () => {
                   Visit our community page to see UH&apos;s Discord game servers.
                 </p>
 
-                <a
+                <Link
                   href={communityHref}
+                  passHref
                   className="btn custom-home-btn border-0 w-50 mx-auto mt-auto"
                 >
                   {status === 'loading' ? 'Loading...' : communityLabel}
-                </a>
+                </Link>
               </Card>
             </Col>
 
@@ -123,12 +126,13 @@ const Home = () => {
                   Learn more about the developers behind UH GameLink.
                 </p>
 
-                <a
+                <Link
                   href="/about"
+                  passHref
                   className="btn custom-home-btn border-0 w-50 mx-auto mt-auto"
                 >
                   Visit
-                </a>
+                </Link>
               </Card>
             </Col>
 
@@ -138,12 +142,13 @@ const Home = () => {
                   Search for and connect with other players.
                 </p>
 
-                <a
+                <Link
                   href={findPlayersHref}
+                  passHref
                   className="btn custom-home-btn border-0 w-50 mx-auto mt-auto"
                 >
                   {status === 'loading' ? 'Loading...' : findPlayersLabel}
-                </a>
+                </Link>
               </Card>
             </Col>
 
@@ -153,12 +158,13 @@ const Home = () => {
                   See other users&apos; experiences and feedback about UH GameLink.
                 </p>
 
-                <a
+                <Link
                   href="/reviews"
+                  passHref
                   className="btn custom-home-btn border-0 w-50 mx-auto mt-auto"
                 >
-                  View
-                </a>
+                  Review
+                </Link>
               </Card>
             </Col>
 
@@ -168,12 +174,13 @@ const Home = () => {
                   Check out our upcoming events and tournaments.
                 </p>
 
-                <a
+                <Link
                   href="/events"
+                  passHref
                   className="btn custom-home-btn border-0 w-50 mx-auto mt-auto"
                 >
-                  View
-                </a>
+                  Events
+                </Link>
               </Card>
             </Col>
             {session && (
@@ -184,12 +191,13 @@ const Home = () => {
                   Help us foster a supportive gaming community on campus, reports of harrassment or misconduct.
                 </p>
 
-                <a
-                  href="/reviews"
+                <Link
+                  href="/report"
+                  passHref
                   className="btn custom-home-btn border-0 w-50 mx-auto mt-auto"
                 >
                   Report
-                </a>
+                </Link>
               </Card>
             </Col>
             )}
@@ -197,18 +205,14 @@ const Home = () => {
         </div>
         <Row className="mt-5 mb-5">
           <Col className="text-center">
-            <Card className="custom-card-body px-4 py-5 shadow-sm mx-auto" style={{ maxWidth: '800px' }}>
+            <Card className="custom-card-body px-4 py-5 shadow-sm mx-auto" style={{ maxWidth: '40rem' }}>
               <h4>Need Help?</h4>
               <p className="mt-0 transparent-line">_______</p>
-              <p className="mb-2">
-                For player-related issues, see our
-                 Report Player page.
+              <p className="mb-1">
+                For player-related issues, see our <Link href="/report" passHref className="text-decoration-underline">Report Player</Link> page.
               </p>
-              <p className="mb-2">
-                For any concerns or technical issues, please contact our 
-              </p>
-              <p>
-              administrator by email at: 📧 <strong>admin@uhgamelink.com</strong>
+              <p className="mb-1">
+                For any concerns or technical issues, please contact our administrator by email at: 📧 <strong>admin@uhgamelink.com</strong>
               </p>
             </Card>
           </Col>

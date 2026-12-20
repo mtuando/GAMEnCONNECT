@@ -60,9 +60,14 @@ const SignIn = () => {
               </Card.Body>
 
               <Card.Footer>
-                Don&apos;t have an account? 
-                <Link href="/auth/signup">Sign up</Link>
+                Don&apos;t have an account? <Link href="/auth/signup">Sign up</Link>
               </Card.Footer>
+              
+              {/* For Future Use
+
+              <Card.Footer>
+                Forgot Password? <Link href="/auth/forgot-password">Click here</Link>
+              </Card.Footer> */}
             </Card>
           </Col>
         </Row>
