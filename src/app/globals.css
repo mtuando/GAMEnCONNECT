@@ -720,5 +720,85 @@ a.add-profile-btn:hover {
 
 .transparent-line{
   color: rgba(255, 255, 255, 0.677);
+}
 
+/* =============================
+   Universal Table Styles
+   ============================= */
+
+.table {
+  color: var(--color-text) !important;
+  background-color: transparent !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}
+
+/* Strip border/box look from Event column buttons, keep Join buttons intact */
+.table tbody td:first-child button {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+}
+
+/* Keyboard-only focus ring instead of permanent outlines */
+.table tbody td:first-child button:focus {
+  outline: none !important;
+}
+
+.table tbody td:first-child button:hover {
+  text-decoration: underline;
+}
+
+.table tbody td:first-child button:focus-visible {
+  outline: 2px solid var(--color-primary, #6ea8fe) !important;
+  outline-offset: 2px !important;
+  border-radius: 4px !important;
+}
+
+.table > :not(caption) > * > * {
+  border-color: var(--color-border) !important;
+  background-color: var(--color-surface) !important;
+}
+
+.table thead th {
+  background-color: rgba(100, 160, 230, 0.12) !important;
+  color: var(--color-primary) !important;
+  font-weight: 700;
+  font-size: 1.25rem !important;
+  padding: 1rem !important;
+  border-top: none !important;
+  vertical-align: middle !important;
+}
+
+.table tbody td {
+  color: var(--color-text) !important;
+  padding: 0.95rem !important;
+  font-size: 0.925rem !important;
+  vertical-align: middle !important;
+}
+
+.table-striped tbody tr:nth-of-type(odd) td {
+  background-color: rgba(100, 160, 230, 0.03) !important;
+}
+
+.table-striped tbody tr:nth-of-type(odd):hover td {
+  background-color: rgba(100, 160, 230, 0.1) !important;
+}
+
+#event-name {
+  cursor: pointer;
+  transition: text-decoration 0.2s ease;
+}
+
+#event-name:hover {
+  text-decoration: underline;
+}
+
+.modal-header {
+  background-color: rgb(155, 182, 209);
 }

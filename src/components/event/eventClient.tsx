@@ -2,9 +2,12 @@
 
 import { useSession } from "next-auth/react";
 import Link from "next/link";
-import { Table, Row, Col, Container } from "react-bootstrap";
+import { Table, Row, Col, Container, Button } from "react-bootstrap";
 import JoinButton from "./JoinButton";
 import { useRouter } from "next/navigation";
+import eventsJson from "../../../prisma/data/events.json";
+import EventDescription from "./eventDescription";
+import { useState } from "react";
 
 export type Event = {
 	id: number;
@@ -13,6 +16,7 @@ export type Event = {
 	location: string;
 	maxParticipants: number;
     participants?: EventParticipant[];
+    description?: string;
 };
 
 export type EventParticipant = {
@@ -25,7 +29,15 @@ export default function EventComponent({ events }: { events?: Event[] }) {
     const { data: session } = useSession();
     const router = useRouter();
 
+    const displayEvents = events && events.length > 0 ? events : (eventsJson as Event[]);
+
     const currentUserId = session?.user?.id ? Number(session.user.id) : undefined;
+    
+    /**
+     * Handles the join operation when a user wants to join an event.
+     * @param eventId The ID of the event to join
+     * @returns A promise that resolves when the join operation is complete
+     */
     const handleJoin = async (eventId: number) => {
         const res = await fetch(`/api/events/${eventId}/join`, 
             { method: 'POST' });
@@ -37,6 +49,11 @@ export default function EventComponent({ events }: { events?: Event[] }) {
         router.refresh();
     };
 
+    /**
+     * Handles the leave operation when a user wants to leave an event.
+     * @param eventId The ID of the event to leave
+     * @returns A promise that resolves when the leave operation is complete
+     */
     const handleLeave = async (eventId: number) => {
         const res = await fetch(`/api/events/${eventId}/leave`, 
             { method: 'DELETE' });
@@ -48,30 +65,32 @@ export default function EventComponent({ events }: { events?: Event[] }) {
         router.refresh();
     };
 
+    const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
+
     return (
-		<main className="py-2 mt-4 ms-4 me-4">
+		<main className="py-2 my-4 mx-4">
 			<section>
 				<div className="mb-2 flex text-center justify-between">
 					<div>
-						<h1 className="text-3xl font-bold">Upcoming events</h1>
+						<h1 className="text-3xl font-bold">Upcoming Events</h1>
 						<p className="mt-2 text-gray-600">
-							Find activities, join a team, and play with the community.
+							Find activities and play with the community.
 						</p>
 					</div>
 					<Link
 						href="/findplayers"
-						className="text-sm font-medium text-blue-600 hover:underline"
+						className="font-medium text-blue-600 hover:underline"
 					>
 						Find players instead →
 					</Link>
 				</div>
 
-				{!events || events.length === 0 ? (
+				{!displayEvents || displayEvents.length === 0 ? (
                     nothing()
                 ): (
 					<div className="grid gap-6 md:grid-cols-2">
 						{
-                            <Table striped bordered hover responsive className="mt-4 ml-4 shadow-sm">
+                            <Table striped bordered hover responsive className="mt-3 ml-3 shadow-sm">
                                 <thead>
                                     <tr>
                                         <th>Event</th>
@@ -82,7 +101,7 @@ export default function EventComponent({ events }: { events?: Event[] }) {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                        {events.map((event) => {
+                                        {displayEvents.map((event) => {
                                             const participantList = Array.isArray(event.participants) ? event.participants : [];
                                             const isJoined = currentUserId
                                                 ? participantList.some((p) => p.userId === currentUserId)
@@ -90,7 +109,12 @@ export default function EventComponent({ events }: { events?: Event[] }) {
 
                                             return (
                                                 <tr key={event.id}>
-                                                <td>{event.title}</td>
+                                                <td>
+                                                    <Button variant="link" className="p-0" title={event.title}
+                                                            onClick={() => setSelectedEvent(event)}>
+                                                        {event.title}
+                                                    </Button>
+                                                </td>
                                                 <td>{new Date(event.date).toLocaleDateString()}</td>
                                                 <td>{event.location}</td>
                                                 <td>
@@ -115,6 +139,13 @@ export default function EventComponent({ events }: { events?: Event[] }) {
 					</div>
 				)}
 			</section>
+
+            <EventDescription
+				isOpen={selectedEvent !== null}
+				onRequestClose={() => setSelectedEvent(null)}
+				description={selectedEvent?.description ?? "No description available."}
+                title={selectedEvent?.title ?? ""}
+			/>
 		</main>
 	);
 }

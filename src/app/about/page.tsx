@@ -1,6 +1,5 @@
-import Image from 'next/image';
 import { redirect } from 'next/navigation';
-import { Container, Row, Col } from 'react-bootstrap';
+import { Container } from 'react-bootstrap';
 import type { Metadata } from 'next';
 import { auth } from '@/lib/auth';
 
@@ -38,81 +37,10 @@ const AboutPage = async () => {
         </p>
 
         <p>
-          Continuing where UH GameLink left off, GAMEnCONNECT aims to provide a platform where students can discover new games, find teammates,
+          Continuing where <a href="https://uh-gamelink.vercel.app/" target="_blank" rel="noopener noreferrer">UH GameLink</a> left off, GAMEnCONNECT aims to provide a platform where students can discover new games, find teammates,
           and build friendships through gaming. Whether you enjoy competitive shooters, casual
           sandbox games, or anything in between, GAMEnCONNECT helps bring players of all sorts together.
         </p>
-
-        <br />
-
-        <h3 className="text-center mb-4">Meet the Team behind UH GameLink</h3>
-
-        <Row className="text-center justify-content-center">
-          <Col xs={6} md={2} className="mb-4">
-            <a href="https://ellaself.github.io/" target="_blank" rel="noopener noreferrer">
-              <Image
-                src="/team/ella.jpg"
-                alt="Ella Self"
-                width={120}
-                height={120}
-                className="rounded-circle"
-              />
-              <p className="mt-2"><strong>Ella Self</strong></p>
-            </a>
-          </Col>
-
-          <Col xs={6} md={2} className="mb-4">
-            <a href="https://johngabrielmartinez.github.io/" target="_blank" rel="noopener noreferrer">
-              <Image
-                src="/team/john.jpg"
-                alt="John Gabriel Martinez"
-                width={120}
-                height={120}
-                className="rounded-circle"
-              />
-              <p className="mt-2"><strong>John Gabriel Martinez</strong></p>
-            </a>
-          </Col>
-
-          <Col xs={6} md={2} className="mb-4">
-            <a href="https://mtuando.github.io/" target="_blank" rel="noopener noreferrer">
-              <Image
-                src="/team/tuan.jpg"
-                alt="Tuan Do"
-                width={120}
-                height={120}
-                className="rounded-circle"
-              />
-              <p className="mt-2"><strong>Tuan Do</strong></p>
-            </a>
-          </Col>
-
-          <Col xs={6} md={2} className="mb-4">
-            <a href="https://mvuong808.github.io/" target="_blank" rel="noopener noreferrer">
-              <Image
-                src="/team/mason.jpg"
-                alt="Mason Vuong"
-                width={120}
-                height={120}
-                className="rounded-circle"
-              />
-              <p className="mt-2"><strong>Mason Vuong</strong></p>
-            </a>
-          </Col>
-
-          <Col xs={6} md={2} className="mb-4">
-            <a href="https://peytony9.github.io/" target="_blank" rel="noopener noreferrer">
-              <Image
-                src="/team/peyton.jpg"
-                alt="Peyton Young"
-                width={120}
-                height={120}
-                className="rounded-circle"
-              />
-              <p className="mt-2"><strong>Peyton Young</strong></p>
-            </a>
-          </Col>
-        </Row>
 
         <br />
 

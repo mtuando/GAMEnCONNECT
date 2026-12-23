@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
-import { useSession } from 'next-auth/react';
+import { useSession, signOut } from 'next-auth/react';
 import { usePathname } from 'next/navigation';
 import { Container, Nav, Navbar, NavDropdown } from 'react-bootstrap';
 import {
@@ -144,10 +144,6 @@ const NavBar: React.FC = () => {
                   Reviews
                 </Nav.Link>
 
-                <Nav.Link as={Link} href="/about" className={getNavLinkClass('/about')}>
-                  About
-                </Nav.Link>
-
                 {session && (
                   <>
                     <Nav.Link as={Link} href="/report" className={getNavLinkClass('/report')}>
@@ -155,6 +151,10 @@ const NavBar: React.FC = () => {
                     </Nav.Link>
                   </>
                 )}
+
+                <Nav.Link as={Link} href="/about" className={getNavLinkClass('/about')}>
+                  About
+                </Nav.Link>
               </>
             )}
 
@@ -215,7 +215,7 @@ const NavBar: React.FC = () => {
                   Profile
                 </NavDropdown.Item>
 
-                <NavDropdown.Item as={Link} href="/auth/signout">
+                <NavDropdown.Item onClick={() => signOut({ callbackUrl: '/' })}>
                   <BoxArrowRight className="me-2" />
                   Sign Out
                 </NavDropdown.Item>

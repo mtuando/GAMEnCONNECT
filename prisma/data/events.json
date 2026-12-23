@@ -1,38 +1,44 @@
 [
   {
     "title": "Valorant Tournament",
-    "date": "2024-07-15T18:00:00Z",
+    "date": "2027-01-02T18:00:00Z",
     "location": "UH GameLink Arena",
-    "maxParticipants": 16
+    "maxParticipants": 16,
+    "description": "Kick off the new year with some tactical 5v5 action. Bring your best aim and agent picks, and team up to plant, defuse and clutch your way to the top."
   },
   {
     "title": "Minecraft Build-Off",
-    "date": "2024-08-01T15:00:00Z",
+    "date": "2027-01-05T19:00:00Z",
     "location": "UH GameLink Minecraft Server",
-    "maxParticipants": 20
+    "maxParticipants": 20,
+    "description": "Put your creativity to the test in a friendly building competition. Design and construct your best creation before time runs out. All skill levels are welcome."
   },
   {
     "title": "League of Legends Showdown",
-    "date": "2024-09-10T19:00:00Z",
+    "date": "2027-01-08T18:00:00Z",
     "location": "UH GameLink eSports Arena",
-    "maxParticipants": 10
+    "maxParticipants": 10,
+    "description": "Two teams of five face off on Summoner's Rift. Pick your champion, control the objectives and work together to take down the enemy Nexus."
   },
   {
     "title": "Fortnite Battle Royale",
-    "date": "2024-10-05T17:00:00Z",
+    "date": "2027-01-12T20:00:00Z",
     "location": "UH GameLink Fortnite Server",
-    "maxParticipants": 100
+    "maxParticipants": 100,
+    "description": "Drop in with up to 100 players and fight to be the last one standing. Loot up, stay inside the storm and go for the Victory Royale."
   },
   {
     "title": "Overwatch 2 Tournament",
-    "date": "2024-11-20T16:00:00Z",
+    "date": "2027-01-15T18:00:00Z",
     "location": "UH GameLink eSports Arena",
-    "maxParticipants": 12
+    "maxParticipants": 12,
+    "description": "Assemble your heroes for team-based competition. Coordinate your picks, combine your ultimates and push the objective to secure the win."
   },
   {
     "title": "Call of Duty: Warzone Showdown",
-    "date": "2024-12-15T18:00:00Z",
+    "date": "2027-01-20T19:30:00Z",
     "location": "UH GameLink Warzone Server",
-    "maxParticipants": 20
+    "maxParticipants": 20,
+    "description": "Gear up and deploy into Warzone. Scavenge for loot, stick with your squad and outlast the competition as the circle closes in."
   }
 ]

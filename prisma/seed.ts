@@ -285,6 +285,7 @@ const events = eventsData as Array<{
   date: string;
   location: string;
   maxParticipants: number;
+  description: string;
 }> || [];
 
 const defaultProfiles: Record<
@@ -512,12 +513,14 @@ async function main() {
           date: new Date(event.date),
           location: event.location,
           maxParticipants: event.maxParticipants,
+          description: event.description || "No description available.",
         },
         create: {
           title: event.title,
           date: new Date(event.date),
           location: event.location,
           maxParticipants: event.maxParticipants,
+          description: event.description || "No description available.",
         },
       });
     })
