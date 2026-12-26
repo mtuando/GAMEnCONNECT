@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextResponse, NextRequest } from 'next/server';
 import { auth } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
@@ -8,38 +7,35 @@ export async function POST(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const session = await auth();
-  if (!session?.user?.id) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  const email = session?.user?.email;
+  if (!email) {
+    return NextResponse.json({ error: 'No login found' }, { status: 401 });
   }
 
-  const { id } = await params;
-  const eventId = parseInt(id, 10);
-  const userId = Number(session.user.id);
+  const user = await prisma.user.findUnique({ where: { email } });
+  if (!user) {
+    return NextResponse.json({ error: 'Account not found. Please sign up again.' }, { status: 401 });
+  }
+
+  const eventId = Number((await params).id);
+  const userId = user.id;
 
   try {
-    const result = await prisma.$transaction(async (tx) => {
-      const event = await tx.event.findUnique({
-        where: { id: eventId },
-        include: {
-          _count: { select: { participants: true } },
-          participants: { where: { userId } },
-        },
-      });
-
-      if (!event) throw new Error('NOT_FOUND');
-      if (event.participants.length > 0) throw new Error('ALREADY_JOINED');
-      if (event._count.participants >= event.maxParticipants) throw new Error('EVENT_FULL');
-
-      return await tx.eventParticipant.create({
-        data: { eventId, userId },
-      });
+    const event = await prisma.event.findUnique({
+      where: { id: eventId },
+      include: { participants: true },
     });
 
-    return NextResponse.json({ success: true, participant: result });
-  } catch (error: any) {
-    if (error.message === 'NOT_FOUND') return NextResponse.json({ error: 'Event not found' }, { status: 404 });
-    if (error.message === 'ALREADY_JOINED') return NextResponse.json({ error: 'Already joined this event' }, { status: 400 });
-    if (error.message === 'EVENT_FULL') return NextResponse.json({ error: 'Event is at full capacity' }, { status: 400 });
+    if (!event) return NextResponse.json({ error: 'Event not found' }, { status: 404 });
+    if (event.participants.some((p) => p.userId === userId))
+      return NextResponse.json({ error: 'Already joined this event' }, { status: 400 });
+    if (event.participants.length >= event.maxParticipants)
+      return NextResponse.json({ error: 'Event is at full capacity' }, { status: 400 });
+
+    const participant = await prisma.eventParticipant.create({ data: { eventId, userId } });
+    return NextResponse.json({ success: true, participant });
+  } catch (error) {
+    console.error('Join event failed:', error);
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
 }

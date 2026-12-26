@@ -646,17 +646,19 @@ a.add-profile-btn:hover {
   color: #060606 !important;
 }
 
+/* 
 .btn-danger {
   background-color: #072111 !important;
   border-color: var(--color-primary) !important;
   color: #4a9fd8 !important;
-}
+} */
 
+/*
 .btn-danger:hover {
   background-color: #072111 !important;
   border-color: var(--color-primary) !important;
   color: #1d6c3a !important;
-}
+} */
 
 .flag-font {
   font-size: 14.5px;

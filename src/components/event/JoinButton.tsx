@@ -35,7 +35,7 @@ export default function JoinButton({
 
   return (
     <Button
-      variant={isJoined ? 'outline-danger' : 'success'}
+      variant={isJoined ? 'danger' : 'success'}
       onClick={handleClick}
       disabled={loading}
       className="min-w-[80px]"

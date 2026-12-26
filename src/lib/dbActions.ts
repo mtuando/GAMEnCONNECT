@@ -137,3 +137,83 @@ export async function addServerToProfile(serverId: number) {
     },
   });
 }
+
+
+export async function removeServerFromProfile(serverId: number) {
+  const session = await auth();
+
+  if (!session?.user?.email) {
+    throw new Error('You must be logged in to remove a server from your profile.');
+  }
+
+  const user = await prisma.user.findUnique({
+    where: { email: session.user.email },
+    select: { id: true },
+  });
+
+  if (!user) {
+    throw new Error('User not found.');
+  }
+
+  await prisma.userCommunityServer.delete({
+    where: {
+      userId_serverId: {
+        userId: user.id,
+        serverId,
+      },
+    },
+  });
+}
+
+
+async function getEventManager() {
+  const session = await auth();
+  const email = session?.user?.email;
+  const user = email ? await prisma.user.findUnique({ where: { email } }) : null;
+  {/**
+    if (!user || (user.role !== 'ORGANIZER' && user.role !== 'ADMIN'))
+    */}
+  
+  if (!user) {
+    throw new Error('You must be logged in to add an event.');
+  }
+  return user;
+}
+
+type EventInput = {
+  title: string;
+  description: string;
+  date: string;
+  location: string;
+  maxParticipants: number;
+};
+
+const toData = (event: EventInput) => ({
+  title: event.title.trim(),
+  description: event.description.trim(),
+  date: new Date(event.date),
+  location: event.location.trim(),
+  maxParticipants: event.maxParticipants,
+});
+
+export async function addEvent(event: EventInput) {
+  const user = await getEventManager();
+  await prisma.event.create({
+    data: { ...toData(event), organizerId: user.id },
+  });
+}
+
+export async function editEvent(event: EventInput & { id: number }) {
+  const user = await getEventManager();
+  await prisma.event.update({
+    where: { id: event.id, ...(user.role === 'ADMIN' ? {} : { organizerId: user.id }) },
+    data: toData(event),
+  });
+}
+
+export async function deleteEvent(id: number) {
+  const user = await getEventManager();
+  await prisma.event.delete({
+    where: { id, ...(user.role === 'ADMIN' ? {} : { organizerId: user.id }) },
+  });
+}

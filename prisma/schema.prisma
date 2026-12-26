@@ -9,6 +9,7 @@ datasource db {
 enum Role {
   USER
   ADMIN
+  ORGANIZER
 }
 
 enum RequestStatus {
@@ -34,7 +35,8 @@ model User {
   players     Player[]
   userPlayers UserPlayer[]
 
-  events EventParticipant[]
+  events          EventParticipant[]
+  organizedEvents Event[]            @relation("OrganizedEvents")
 }
 
 model Profile {
@@ -185,6 +187,9 @@ model Event {
   createdAt       DateTime           @default(now())
   updatedAt       DateTime           @updatedAt
   description     String?
+
+  organizerId Int?
+  organizer   User? @relation("OrganizedEvents", fields: [organizerId], references: [id], onDelete: SetNull)
 }
 
 model EventParticipant {

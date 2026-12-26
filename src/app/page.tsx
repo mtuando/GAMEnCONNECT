@@ -184,24 +184,44 @@ const Home = () => {
                 </Link>
               </Card>
             </Col>
-            {session && (
-              
-            <Col xs={12} md={6} lg={4}>
-              <Card className="h-100 shadow-sm custom-card-body px-3 py-5 text-center d-flex flex-column">
-                <p className="w-85 text-center mx-auto">
-                  Help us foster a supportive gaming community on campus, and report any instances of harrassment or misconduct.
-                </p>
+            
+            {session && (  
+              <Col xs={12} md={12} lg={8}>
+                <Row className="g-4">
+                  <Col xs={12} sm={6}>
+                    <Card className="h-100 shadow-sm custom-card-body px-3 py-5 text-center d-flex flex-column">
+                      <p className="w-85 text-center mx-auto">
+                        Help us foster a supportive gaming community on campus, and report any instances of harassment or misconduct.
+                      </p>
 
-                <Link
-                  href="/report"
-                  passHref
-                  className="btn custom-home-btn border-0 w-50 mx-auto mt-auto"
-                >
-                  Report
-                </Link>
-              </Card>
-            </Col>
-            )}
+                      <Link
+                        href="/report"
+                        passHref
+                        className="btn custom-home-btn border-0 w-75 mx-auto mt-auto"
+                      >
+                        Report
+                      </Link> 
+                    </Card>
+                  </Col>
+
+                  <Col xs={12} sm={6}>
+                    <Card className="h-100 shadow-sm custom-card-body px-3 py-5 text-center d-flex flex-column">
+                      <p className="w-85 text-center mx-auto">
+                        Organize a gaming event or tournament? Add your event to our calendar and let the community know!
+                      </p>
+
+                      <Link
+                        href="/organizeEvent"
+                        passHref
+                        className="btn custom-home-btn border-0 w-75 mx-auto mt-auto"
+                      >
+                        Add event
+                      </Link>
+                    </Card>
+                  </Col>
+                </Row>
+              </Col>
+              )}
           </Row>
         </div>
         <Row className="mt-5 mb-5">
@@ -212,9 +232,21 @@ const Home = () => {
               <p className="mb-1 w-85 text-center mx-auto">
                 For player-related issues, please head over to the <Link href="/report" passHref className="text-decoration-underline">Report Player</Link> page.
               </p>
+
+              {/**
+                Will implement to send email directly from clicking the email in the near future.
+               */
+               }
               <p className="mb-2 text-center mx-auto">
-                For any concerns or technical issues, contact our administrator by email at: 📧 <strong>admin@uhgamelink.com</strong>
+                For any concerns or technical issues, contact our administrator by email at:{' '}
+                <Link href="mailto:admin@uhgamelink.com" className="text-decoration-none link-underline-opacity-100-hover text-reset">
+                  <strong className="border-b border-transparent hover:border-current cursor-pointer">
+                    admin@uhgamelink.com
+                  </strong>
+                </Link>
               </p>
+
+
             </Card>
           </Col>
         </Row>
@@ -225,7 +257,7 @@ const Home = () => {
               <h3>Q&A</h3>
               <p className="mt-0 transparent-line">_______</p>
               <p className="mb-1 text-center mx-auto">
-                To be added in near future. Looking forward to hear from you! <br /> <br />
+                To be added in near future. Looking forward to hear from you! <br /><br />
                 For now, please leave your comments in our <Link href="/reviews" passHref className="text-decoration-underline">Reviews</Link> page.
               </p>
             </Card>

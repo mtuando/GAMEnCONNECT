@@ -66,7 +66,8 @@ export default function EventComponent({ events }: { events?: Event[] }) {
     };
 
     const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
-
+    console.log('me:', currentUserId, 'event 19:', events?.find((e) => e.id === 19)?.participants);
+    
     return (
 		<main className="py-2 my-4 mx-4">
 			<section>
