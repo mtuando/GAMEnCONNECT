@@ -17,6 +17,22 @@ import Image from 'next/image';
 
 export default function CreateProfilePage() {
 
+  /* Function to check if a URL is a trusted Vercel Blob URL */
+  const isTrustedVercelBlobUrl = (value: string): boolean => {
+    try {
+      const parsed = new URL(value);
+      if (parsed.protocol !== 'https:') return false;
+
+      const host = parsed.hostname;
+      return (
+        host === 'public.blob.vercel-storage.com' ||
+        host.endsWith('.public.blob.vercel-storage.com')
+      );
+    } catch {
+      return false;
+    }
+  };
+
   const { data: session, status } = useSession();
 
   {/* Admin should not be able to create their profile using user's page. 
@@ -253,7 +269,7 @@ export default function CreateProfilePage() {
                         unoptimized={
                         previewImage.startsWith('blob:') ||
                         previewImage.startsWith('/api/avatar') ||
-                        previewImage.includes('public.blob.vercel-storage.com')
+                        isTrustedVercelBlobUrl(previewImage)
                         }
                     />
                     ) : (
