@@ -40,7 +40,21 @@ export default function ProfileForm() {
 
   const router = useRouter();
 
+ /* Function to check if a URL is a trusted Vercel Blob URL */
+  const isTrustedVercelBlobUrl = (value: string): boolean => {
+    try {
+      const parsed = new URL(value);
+      if (parsed.protocol !== 'https:') return false;
 
+      const host = parsed.hostname;
+      return (
+        host === 'public.blob.vercel-storage.com' ||
+        host.endsWith('.public.blob.vercel-storage.com')
+      );
+    } catch {
+      return false;
+    }
+  };
 
   useEffect(() => {
     const fetchProfile = async () => {
@@ -292,7 +306,7 @@ export default function ProfileForm() {
                       unoptimized={
                         previewImage.startsWith('blob:') ||
                         previewImage.startsWith('/api/avatar') ||
-                        previewImage.includes('public.blob.vercel-storage.com')
+                        isTrustedVercelBlobUrl(previewImage)
                       }
                     />
                   ) : (

@@ -16,6 +16,8 @@ import {
 import Image from 'next/image';
 
 export default function CreateProfilePage() {
+
+  /* Function to check if a URL is a trusted Vercel Blob URL */
   const isTrustedVercelBlobUrl = (value: string): boolean => {
     try {
       const parsed = new URL(value);
